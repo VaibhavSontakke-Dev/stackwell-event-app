@@ -29,6 +29,19 @@ function toReadableError(err) {
   return error;
 }
 
+/** Checks the credentials and returns the user ({ username, name }). */
+export async function login(credentials) {
+  try {
+    const { data } = await api.post('/auth/login', credentials);
+    return data.data;
+  } catch (err) {
+    throw new Error(
+      err.response?.data?.message ||
+        'Could not reach the server. Check the connection and try again.',
+    );
+  }
+}
+
 /** Saves a new guest and returns the stored record. */
 export async function registerGuest(guest) {
   try {

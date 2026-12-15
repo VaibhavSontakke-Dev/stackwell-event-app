@@ -39,7 +39,7 @@ export default function GuestFields({ form, errors, onChange }) {
     'aria-describedby': errors[name] ? `${name}-error` : undefined,
     // Browser suggestions would expose earlier guests' details at the desk.
     autoComplete: 'off',
-    // Tablet keyboards otherwise "correct" names and villages into other words.
+    // Tablet keyboards otherwise "correct" names into other words.
     autoCorrect: 'off',
     spellCheck: false,
   });
@@ -60,25 +60,13 @@ export default function GuestFields({ form, errors, onChange }) {
         />
       </Field>
 
-      <Field id="mobileNumber" label="Mobile Number" error={errors.mobileNumber}>
+      <Field id="mobileNumber" label="Mobile Number" optional error={errors.mobileNumber}>
         <input
           {...controlProps('mobileNumber')}
           className="field"
           type="tel"
           inputMode="tel"
           maxLength={20}
-          required
-        />
-      </Field>
-
-      <Field id="city" label="City / Village" error={errors.city}>
-        <input
-          {...controlProps('city')}
-          className="field"
-          type="text"
-          maxLength={100}
-          autoCapitalize="words"
-          required
         />
       </Field>
 
@@ -92,26 +80,10 @@ export default function GuestFields({ form, errors, onChange }) {
         />
       </Field>
 
-      <Field id="designation" label="Designation" optional error={errors.designation}>
-        <input
-          {...controlProps('designation')}
-          className="field"
-          type="text"
-          maxLength={150}
-          autoCapitalize="words"
-        />
-      </Field>
-
-      <Field id="guestCategory" label="Guest Category" error={errors.guestCategory}>
+      <Field id="guestCategory" label="Guest Category" optional error={errors.guestCategory}>
         <div className="relative">
-          <select
-            {...controlProps('guestCategory')}
-            className="field appearance-none pr-11"
-            required
-          >
-            <option value="" disabled>
-              Select a category
-            </option>
+          <select {...controlProps('guestCategory')} className="field appearance-none pr-11">
+            <option value="">Select a category</option>
             {CATEGORIES.map((category) => (
               <option key={category}>{category}</option>
             ))}
@@ -123,7 +95,7 @@ export default function GuestFields({ form, errors, onChange }) {
         </div>
       </Field>
 
-      <Field id="numberOfPersons" label="Number of Persons" error={errors.numberOfPersons}>
+      <Field id="numberOfPersons" label="Number of Persons" optional error={errors.numberOfPersons}>
         <div className="flex gap-2">
           <button
             type="button"
@@ -141,7 +113,6 @@ export default function GuestFields({ form, errors, onChange }) {
             inputMode="numeric"
             maxLength={3}
             onFocus={(event) => event.target.select()}
-            required
           />
           <button
             type="button"
