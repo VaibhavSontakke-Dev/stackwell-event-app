@@ -1,17 +1,16 @@
 import GuestForm from '../components/GuestForm.jsx';
 
 // Kept compact and at the top, so a tablet shows the whole form without scrolling.
-export default function RegisterPage({ form, setForm, sideBarHidden }) {
+export default function RegisterPage({ form, setForm, sideBarExpanded }) {
   return (
-    // With the side bar hidden, the header sits level with the button that shows it.
-    <div className={`mx-auto w-full max-w-4xl ${sideBarHidden ? '-mt-11' : ''}`}>
+    <div className="mx-auto w-full max-w-4xl">
       <header className="mb-4 text-center">
         <img
           src="/stacwell-logo.webp"
           alt="Stacwell Rubber"
           width="384"
           height="131"
-          className={`mx-auto mb-2 h-auto w-36 short:hidden ${sideBarHidden ? '' : 'lg:hidden'}`}
+          className={`mx-auto mb-2 h-auto w-36 short:hidden ${sideBarExpanded ? 'lg:hidden' : ''}`}
         />
         <h1 className="font-display text-brand-800">
           <span className="block text-lg leading-6 sm:text-xl">

@@ -107,7 +107,8 @@ function GuestBlocks({ guests, onEdit, onDelete }) {
             </div>
             <div className="mt-1 min-w-0 md:mt-0">
               <p>
-                {guest.guestCategory}, {guest.numberOfPersons}{' '}
+                {guest.guestCategory && `${guest.guestCategory}, `}
+                {guest.numberOfPersons}{' '}
                 {guest.numberOfPersons === 1 ? 'person' : 'persons'}
               </p>
               <p className="text-ink-600">

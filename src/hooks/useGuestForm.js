@@ -8,6 +8,9 @@ export const CATEGORIES = [
   'Government Official',
   'Friend / Family',
   'Other',
+  'Senwell Solution emp',
+  'Stacwell emp',
+  'Senwell export emp',
 ];
 
 export const MAX_PERSONS = 100;
@@ -15,9 +18,7 @@ export const MAX_PERSONS = 100;
 export const EMPTY_FORM = {
   fullName: '',
   mobileNumber: '',
-  city: '',
   organization: '',
-  designation: '',
   guestCategory: '',
   numberOfPersons: '1',
 };
@@ -25,14 +26,11 @@ export const EMPTY_FORM = {
 function validate(form) {
   const errors = {};
   const mobile = form.mobileNumber.replace(/[\s()-]/g, '');
-  const persons = Number(form.numberOfPersons);
+  const persons = Number(form.numberOfPersons || 1); // left blank, the guest came alone
 
   if (!form.fullName.trim()) errors.fullName = 'Enter the guest’s full name';
-  if (!mobile) errors.mobileNumber = 'Enter a mobile number';
-  else if (!/^\+?\d{10,15}$/.test(mobile))
+  if (mobile && !/^\+?\d{10,15}$/.test(mobile))
     errors.mobileNumber = 'Enter a valid mobile number (10 to 15 digits)';
-  if (!form.city.trim()) errors.city = 'Enter a city or village';
-  if (!form.guestCategory) errors.guestCategory = 'Select a guest category';
   if (!Number.isInteger(persons) || persons < 1 || persons > MAX_PERSONS)
     errors.numberOfPersons = `Enter a number from 1 to ${MAX_PERSONS}`;
 
@@ -82,7 +80,7 @@ export function useGuestForm({ form, setForm, save, onSaved }) {
     inFlight.current = true;
     setSubmitting(true);
     try {
-      onSaved(await save({ ...form, numberOfPersons: Number(form.numberOfPersons) }));
+      onSaved(await save({ ...form, numberOfPersons: Number(form.numberOfPersons || 1) }));
     } catch (err) {
       setSubmitError(err.message);
       setErrors(err.fieldErrors ?? {});
