@@ -1,0 +1,60 @@
+@import 'tailwindcss';
+@import '@fontsource/marcellus';
+@import '@fontsource-variable/source-sans-3';
+
+/* Small tablets held sideways: wide enough for two columns, but very short */
+@custom-variant short (@media (height < 40rem) and (width >= 40rem));
+
+@theme {
+  --font-display: 'Marcellus', Georgia, serif;
+  --font-sans: 'Source Sans 3 Variable', 'Segoe UI', 'Nirmala UI', sans-serif;
+
+  --color-brand-900: #0b2e45;
+  --color-brand-800: #124f75;
+  --color-brand-700: #1b6796;
+  --color-ink-600: #4d5a70;
+  --color-line: #8390a5;
+  --color-mist: #f5f7fa;
+  --color-accent: #f7a810;
+
+  --animate-fade: fade 160ms ease-out;
+  --animate-rise: rise 220ms ease-out;
+
+  @keyframes fade {
+    from {
+      opacity: 0;
+    }
+  }
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+  }
+}
+
+@layer base {
+  body {
+    @apply bg-mist font-sans text-brand-900 antialiased;
+  }
+  button:not(:disabled),
+  select {
+    cursor: pointer;
+  }
+}
+
+@layer components {
+  /* Shared by text inputs, the dropdown and the persons stepper */
+  .field {
+    @apply h-13 w-full rounded-lg border border-line bg-white px-4 text-lg text-brand-900 transition-colors duration-150 outline-none;
+    @apply focus-visible:border-brand-700 focus-visible:ring-3 focus-visible:ring-brand-700/20;
+    @apply aria-invalid:border-red-700 aria-invalid:ring-red-700/15;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade,
+  .animate-rise {
+    animation: none;
+  }
+}
