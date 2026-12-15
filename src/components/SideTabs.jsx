@@ -1,4 +1,4 @@
-import { ClipboardList, LogIn, LogOut, UserPlus } from 'lucide-react';
+import { ClipboardList, LogOut, UserPlus } from 'lucide-react';
 import { NavLink } from 'react-router';
 import SideBarToggle from './SideBarToggle.jsx';
 
@@ -33,25 +33,33 @@ function Tab({ to, label, Icon, expanded, onClick }) {
   );
 }
 
-// Collapsed: a slim rail of icons. Expanded: icons with labels. Laptops make room for
-// the wider bar; on phones and tablets it opens over the page, so the form keeps its width.
-export default function SideTabs({ expanded, onToggle, onNavigate, user, onLogout }) {
+// Laptops: a slim rail of icons that widens to show labels. Phones and tablets
+// (compact): only shown expanded, over the page, so the form keeps the full width.
+export default function SideTabs({
+  compact,
+  expanded,
+  toggleRef,
+  onToggle,
+  onNavigate,
+  user,
+  onLogout,
+}) {
   return (
-    <div className="w-17 shrink-0 lg:w-auto">
-      {expanded && (
+    <>
+      {compact && (
         <div
-          className="fixed inset-0 z-5 animate-fade bg-brand-900/55 lg:hidden"
+          className="fixed inset-0 z-6 animate-fade bg-brand-900/55"
           onClick={onToggle}
           aria-hidden="true"
         />
       )}
       <nav
         aria-label="Main"
-        className={`fixed top-0 left-0 z-5 flex h-dvh flex-col gap-2 overflow-x-hidden overflow-y-auto border-r border-slate-200 bg-white p-1.5 lg:sticky ${
-          expanded ? 'w-56' : 'w-17'
-        }`}
+        className={`top-0 left-0 z-6 flex h-dvh shrink-0 flex-col gap-2 overflow-x-hidden overflow-y-auto border-r border-slate-200 bg-white p-1.5 ${
+          compact ? 'fixed' : 'sticky'
+        } ${expanded ? 'w-56' : 'w-17'}`}
       >
-        <SideBarToggle expanded={expanded} onClick={onToggle} />
+        <SideBarToggle ref={toggleRef} expanded={expanded} onClick={onToggle} />
         {expanded && (
           <img
             src="/stacwell-logo.webp"
@@ -66,29 +74,23 @@ export default function SideTabs({ expanded, onToggle, onNavigate, user, onLogou
         ))}
 
         <div className="mt-auto">
-          {user ? (
-            <>
-              {expanded && (
-                <p className="px-4 pb-1 text-base wrap-anywhere text-ink-600">
-                  Logged in as{' '}
-                  <span className="block font-semibold text-brand-900">{user.name}</span>
-                </p>
-              )}
-              <button
-                type="button"
-                onClick={onLogout}
-                title={expanded ? undefined : `Logout (${user.name})`}
-                className={`${ITEM} ${IDLE}`}
-              >
-                <LogOut className="size-6 shrink-0" aria-hidden="true" />
-                <span className={expanded ? '' : 'sr-only'}>Logout</span>
-              </button>
-            </>
-          ) : (
-            <Tab to="/login" label="Login" Icon={LogIn} expanded={expanded} onClick={onNavigate} />
+          {expanded && (
+            <p className="px-4 pb-1 text-base wrap-anywhere text-ink-600">
+              Logged in as{' '}
+              <span className="block font-semibold text-brand-900">{user.name}</span>
+            </p>
           )}
+          <button
+            type="button"
+            onClick={onLogout}
+            title={expanded ? undefined : `Logout (${user.name})`}
+            className={`${ITEM} ${IDLE}`}
+          >
+            <LogOut className="size-6 shrink-0" aria-hidden="true" />
+            <span className={expanded ? '' : 'sr-only'}>Logout</span>
+          </button>
         </div>
       </nav>
-    </div>
+    </>
   );
 }
