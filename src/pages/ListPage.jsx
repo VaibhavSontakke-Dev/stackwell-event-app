@@ -53,6 +53,9 @@ function GuestTable({ guests, onEdit, onDelete }) {
             Check-in
           </th>
           <th scope="col" className={`${cell} font-semibold`}>
+            Created by
+          </th>
+          <th scope="col" className={`${cell} font-semibold`}>
             Actions
           </th>
         </tr>
@@ -71,6 +74,7 @@ function GuestTable({ guests, onEdit, onDelete }) {
               {formatTime(guest.checkInTime)}
               <span className="block text-ink-600">{formatDate(guest.checkInDate)}</span>
             </td>
+            <td className={`${cell} wrap-anywhere`}>{guest.createdBy}</td>
             <td className={cell}>
               <GuestActions
                 guest={guest}
@@ -109,6 +113,9 @@ function GuestBlocks({ guests, onEdit, onDelete }) {
               <p className="text-ink-600">
                 {formatTime(guest.checkInTime)}, {formatDate(guest.checkInDate)}
               </p>
+              {guest.createdBy && (
+                <p className="wrap-anywhere text-ink-600">By {guest.createdBy}</p>
+              )}
             </div>
           </div>
           <GuestActions guest={guest} onEdit={onEdit} onDelete={onDelete} className="-mt-2 -mr-2" />
