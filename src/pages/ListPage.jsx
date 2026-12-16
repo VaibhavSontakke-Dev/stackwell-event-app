@@ -41,7 +41,7 @@ function GuestTable({ guests, onEdit, onDelete }) {
     <table className="hidden w-full text-left text-base xl:table">
       <thead className="border-b border-slate-200 text-ink-600">
         <tr>
-          {['Guest ID', 'Name', 'Mobile', 'City / Village', 'Category'].map((heading) => (
+          {['Guest ID', 'Name', 'Mobile'].map((heading) => (
             <th key={heading} scope="col" className={`${cell} font-semibold`}>
               {heading}
             </th>
@@ -66,8 +66,6 @@ function GuestTable({ guests, onEdit, onDelete }) {
               <span className="block text-ink-600">{workDetails(guest)}</span>
             </td>
             <td className={`${cell} whitespace-nowrap tabular-nums`}>{guest.mobileNumber}</td>
-            <td className={`${cell} wrap-anywhere`}>{guest.city}</td>
-            <td className={cell}>{guest.guestCategory}</td>
             <td className={`${cell} text-right tabular-nums`}>{guest.numberOfPersons}</td>
             <td className={`${cell} whitespace-nowrap tabular-nums`}>
               {formatTime(guest.checkInTime)}
@@ -103,13 +101,10 @@ function GuestBlocks({ guests, onEdit, onDelete }) {
             </div>
             <div className="mt-1 min-w-0 wrap-anywhere md:mt-0">
               <p className="tabular-nums">{guest.mobileNumber}</p>
-              <p>{guest.city}</p>
             </div>
             <div className="mt-1 min-w-0 md:mt-0">
               <p>
-                {guest.guestCategory && `${guest.guestCategory}, `}
-                {guest.numberOfPersons}{' '}
-                {guest.numberOfPersons === 1 ? 'person' : 'persons'}
+                {guest.numberOfPersons} {guest.numberOfPersons === 1 ? 'person' : 'persons'}
               </p>
               <p className="text-ink-600">
                 {formatTime(guest.checkInTime)}, {formatDate(guest.checkInDate)}
