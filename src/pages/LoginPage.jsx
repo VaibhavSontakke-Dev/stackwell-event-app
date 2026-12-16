@@ -4,7 +4,14 @@ import LoadingButton from '../components/LoadingButton.jsx';
 import { login } from '../services/api.js';
 
 const FIELDS = [
-  { name: 'username', label: 'Username', type: 'text', autoComplete: 'username' },
+  {
+    name: 'username',
+    label: 'Username',
+    type: 'text',
+    inputMode: 'email', // puts @ on the tablet keyboard
+    placeholder: 'name@gmail.com',
+    autoComplete: 'username',
+  },
   { name: 'password', label: 'Password', type: 'password', autoComplete: 'current-password' },
 ];
 
